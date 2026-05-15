@@ -1,0 +1,4 @@
+name: stirling 
+working_dir: stirling/
+compose_files: 
+  - docker-compose.yml
