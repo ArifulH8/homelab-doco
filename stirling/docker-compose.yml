@@ -3,7 +3,7 @@ services:
     image: stirlingtools/stirling-pdf:2.10.1
     container_name: stirling-pdf
     ports:
-      - '8080:8080'
+      - '7001:8080'
     volumes:
       - ./stirling-data/tessdata:/usr/share/tessdata  # OCR language files
       - ./stirling-data/configs:/configs               # Settings & database
