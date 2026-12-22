@@ -1,0 +1,21 @@
+services:
+  lldap:
+    image: lldap/lldap:stable
+    container_name: lldap
+    restart: unless-stopped
+
+    ports:
+      # Web administration, accessible only from this machine
+      - "127.0.0.1:17170:17170"
+
+    volumes:
+      - "C:/docker/data/lldap:/data"
+
+    environment:
+      TZ: Europe/London
+
+      LLDAP_JWT_SECRET: ${LLDAP_JWT_SECRET}
+      LLDAP_KEY_SEED: ${LLDAP_KEY_SEED}
+
+      LLDAP_LDAP_BASE_DN: dc=homelab,dc=internal
+      LLDAP_LDAP_USER_PASS: ${LLDAP_LDAP_USER_PASS}
