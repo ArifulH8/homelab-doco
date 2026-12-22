@@ -1,9 +1,11 @@
-name: stirling 
-working_dir: stirling/
-compose_files: 
-  - docker-compose.yml
+# name: stirling 
+# working_dir: stirling/
+# compose_files: 
+#   - docker-compose.yml
 ---
 name: lldap 
 working_dir: lldap/
 compose_files: 
   - docker-compose.yml
+env_files:
+  - .env
