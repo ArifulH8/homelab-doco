@@ -8,4 +8,4 @@ working_dir: lldap/
 compose_files: 
   - docker-compose.yml
 env_files:
-  - .env
+  - lldap.enc.env
