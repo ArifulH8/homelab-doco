@@ -19,3 +19,16 @@ services:
 
       LLDAP_LDAP_BASE_DN: dc=homelab,dc=internal
       LLDAP_LDAP_USER_PASS: ${LLDAP_LDAP_USER_PASS}
+
+    labels:
+      caddy: lldap.phv.tech
+      caddy.tls: internal
+      caddy.reverse_proxy: "{{upstreams 17170}}"
+
+    networks:
+      - caddy
+
+networks:
+  caddy:
+    external: true
+    name: caddy
