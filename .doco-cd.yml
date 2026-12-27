@@ -9,3 +9,8 @@ compose_files:
   - docker-compose.yml
 env_files:
   - lldap.enc.env
+---
+name: caddy 
+working_dir: caddy/
+compose_files: 
+  - docker-compose.yml
