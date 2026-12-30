@@ -1,0 +1,29 @@
+services:
+  tinyauth:
+    image: ghcr.io/tinyauthapp/tinyauth:v5
+    restart: unless-stopped
+    environment:
+      TINYAUTH_APPURL: https://auth.phv.tech
+      TINYAUTH_DATABASE_PATH: /data/tinyauth.db
+      TINYAUTH_LDAP_ADDRESS: ldap://lldap:3890
+      TINYAUTH_LDAP_BINDDN: ${TINYAUTH_LDAP_BINDDN}
+      TINYAUTH_LDAP_BINDPASSWORD: ${TINYAUTH_LDAP_BINDPASSWORD}
+      TINYAUTH_LDAP_BASEDN: dc=homelab,dc=internal
+      TINYAUTH_LDAP_SEARCHFILTER: (uid=%s)
+      TINYAUTH_LDAP_INSECURE: "true"
+    volumes:
+      - tinyauth_data:/data
+    labels:
+      caddy: auth.phv.tech
+      caddy.tls: internal
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+    networks:
+      - caddy
+
+volumes:
+  tinyauth_data:
+
+networks:
+  caddy:
+    external: true
+    name: caddy

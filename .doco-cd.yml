@@ -14,3 +14,10 @@ name: caddy
 working_dir: caddy/
 compose_files: 
   - docker-compose.yml
+---
+name: tinyauth
+working_dir: tinyauth/
+compose_files:
+  - docker-compose.yml
+env_files:
+  - tinyauth.enc.env
